@@ -34,7 +34,7 @@ public class TestMultiUser {
 
 	@Test
 	public void compareMultiAndSingleThreaded() throws Exception {
-		int nThreads = 4;
+		int threadCount = 4;
 		List<TestUser> testUsers = new ArrayList<>();
 		for (int i = 0; i < nThreads; i++) {
 			testUsers.add(new TestUser(coordinator));
@@ -78,7 +78,7 @@ public class TestMultiUser {
 		Assertions.assertEquals(singleThreaded, multiThreaded);
 	}
 
-	private List<String> loadAllOutput(String prefix, int nThreads) throws IOException {
+	private List<String> loadAllOutput(String prefix, int threadCount) throws IOException {
 		List<String> result = new ArrayList<>();
 		for (int i = 0; i < nThreads; i++) {
 			File multiThreadedOut = 
