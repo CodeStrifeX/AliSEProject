@@ -50,7 +50,7 @@ dependencies {
 	implementation('com.google.code.gson:gson:2.13.1')
 	implementation "io.grpc:grpc-protobuf:${grpcVersion}"
 	implementation "io.grpc:grpc-services:${grpcVersion}"
-	implementation "io.grpc:gprc-stub:${grpcVersion}"
+	implementation "io.grpc:grpc-stub:${grpcVersion}"
 	compileOnly "org.apache.tomcat:annotations-api:6.0.53"
 	runtimeOnly "io.grpc:grpc-netty-shaded:${grpcVersion}"
 	testImplementation "io.grpc:grpc-testing:${grpcVersion}"
