@@ -1,0 +1,33 @@
+syntax = "proto2";
+
+package project.datastore;
+
+message ReadInputRequest {
+    optional string filePath = 1;
+    repeated int32 numbers = 2;
+}
+
+message ReadInputResponse {
+    repeated int32 numbers = 1;
+    optional ResultCode resultCode = 2;
+}
+
+message StoreResultsRequest {
+    optional string filePath = 1;
+    optional string results = 2;
+}
+
+message StoreResultsResponse {
+    optional ResultCode resultCode = 1;
+}
+
+enum ResultCode {
+    UNKNOWN = 0;
+    PASS = 1;
+    FAIL = 2;
+}
+
+service DataStoreService {
+    rpc ReadInput (ReadInputRequest) returns (ReadInputResponse) {}
+    rpc StoreResults (StoreResultsRequest) returns (StoreResultsResponse) {}
+}
