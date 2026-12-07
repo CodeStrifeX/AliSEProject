@@ -1,0 +1,24 @@
+syntax = "proto2";
+
+package project.usercompute;
+
+message UserComputeRequest {
+    optional string inputFile = 1;
+    repeated int32 numbers = 2;
+    optional string outputFile = 3;
+    optional string delimiter = 4;
+}
+
+message UserComputeResponse {
+    optional ResultCode resultCode = 1;
+}
+
+enum ResultCode {
+    UNKNOWN = 0;
+    PASS = 1;
+    FAIL = 2;
+}
+
+service UserComputeService {
+    rpc UserComputation (UserComputeRequest) returns (UserComputeResponse) {}
+}
