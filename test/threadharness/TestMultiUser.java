@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.api.ComputeEngineAPIImpl;
-import project.api.CoordinatingController;
+import project.api.MultiThreadedCoordinator;
 import project.api.DataStorageAPIImpl;
 import project.api.UserComputeAPI;
 
@@ -29,7 +29,7 @@ public class TestMultiUser {
 		//TODO 2: create an instance of the implementation of your @NetworkAPI; this is the component
 		// that the user will make requests to
 		// Store it in the 'coordinator' instance variable
-		coordinator = new CoordinatingController(new DataStorageAPIImpl(), new ComputeEngineAPIImpl());
+		coordinator = new MultiThreadedCoordinator(new DataStorageAPIImpl(), new ComputeEngineAPIImpl());
 	}
 
 	@Test
