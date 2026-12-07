@@ -9,6 +9,13 @@ public class DataStorageAPIImpl implements DataStorageAPI {
 
     @Override
     public InputData readInput(InputSource inputSource) {
+        if (inputSource instanceof InMemoryInputSource) {
+            List<Integer> numbers = ((InMemoryInputSource) inputSource).getNumbers();
+            if (numbers == null) {
+                return new InputData(List.of(), ReturnStatus.FAIL);
+            }
+            return new InputData(numbers);
+        }
         if (!(inputSource instanceof FileInputSource)) {
             return new InputData(List.of(), ReturnStatus.FAIL);
         }

@@ -34,6 +34,14 @@ public class TestDataStorageAPI {
     }
 
     @Test
+    public void inMemoryInputReturnsNumbers() {
+        DataStorageAPIImpl dataStorage = new DataStorageAPIImpl();
+        InputData result = dataStorage.readInput(new InMemoryInputSource(List.of(1, 10, 25)));
+        Assertions.assertEquals(ReturnStatus.PASS, result.getStatus());
+        Assertions.assertEquals(List.of(1, 10, 25), result.getNumbers());
+    }
+
+    @Test
     public void nullInputSourceFail() {
         DataStorageAPIImpl dataStorage = new DataStorageAPIImpl();
         InputData result = dataStorage.readInput(null);
