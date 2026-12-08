@@ -11,7 +11,7 @@ import project.usercompute.UserComputeServiceGrpc.UserComputeServiceBlockingStub
 
 public class UserComputeClient {
     public static void main(String[] args) throws Exception {
-        Scanner scanner = new Scanner (System.in);
+        Scanner scanner = new Scanner(System.in);
         UserComputeRequest.Builder request = UserComputeRequest.newBuilder();
         System.out.print("Type 1 to use an input file, or 2 to type in numbers: ");
         String choice = scanner.nextLine().trim();
